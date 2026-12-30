@@ -34,9 +34,8 @@
     h1 { font-size: clamp(2.75rem, 9vw, 4.75rem); line-height: 1; letter-spacing: -.025em; color: var(--accent); }
     header p { max-width: 36em; margin-top: 16px; font-size: 1.125rem; color: var(--soft); }
 
-    .all { display: inline-block; margin-top: 22px; padding: 11px 18px; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 500; }
-    .all:hover { opacity: .88; }
-    .all span { margin-left: 6px; font-weight: 400; opacity: .75; }
+    .all { display: inline-block; margin-top: 10px; padding: 8px 0; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    .all:hover { text-decoration-thickness: 2px; }
 
     .bar { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
     .bar > div { display: flex; align-items: center; gap: 24px; }
@@ -87,7 +86,7 @@
   <header>
     <h1>Great Memos</h1>
     <p>The memos, letters and papers behind great companies, markets and governments, from 112 AD to today.</p>
-    <a class="all" href="/memos/great-memos-compilation.pdf" download>Download all 73 as one PDF <span>88 MB</span></a>
+    <a class="all" href="/memos/great-memos-compilation.pdf" download>Download all 73 as one PDF</a>
   </header>
 
   <div class="bar"><div>
