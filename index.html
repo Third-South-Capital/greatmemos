@@ -34,6 +34,10 @@
     h1 { font-size: clamp(2.75rem, 9vw, 4.75rem); line-height: 1; letter-spacing: -.025em; color: var(--accent); }
     header p { max-width: 36em; margin-top: 16px; font-size: 1.125rem; color: var(--soft); }
 
+    .all { display: inline-block; margin-top: 22px; padding: 11px 18px; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 500; }
+    .all:hover { opacity: .88; }
+    .all span { margin-left: 6px; font-weight: 400; opacity: .75; }
+
     .bar { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
     .bar > div { display: flex; align-items: center; gap: 24px; }
     nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; flex: 1; }
@@ -42,9 +46,8 @@
     input { width: 230px; height: 44px; padding: 0 14px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; -webkit-appearance: none; appearance: none; }
     input::placeholder { color: var(--soft); opacity: 1; }
 
-    #start, section { padding-top: 48px; }
+    section { padding-top: 48px; }
     h2 { font-size: 2rem; line-height: 1.15; letter-spacing: -.01em; }
-    .about { color: var(--soft); margin-top: 4px; }
     .start { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 20px; }
     .start img { display: block; width: 100%; height: auto; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 4px; }
     .start b { display: block; font-size: 1.1875rem; line-height: 1.25; }
@@ -53,12 +56,11 @@
 
     .list { margin-top: 20px; border-top: 1px solid var(--line); }
     .list li { border-bottom: 1px solid var(--line); }
-    .list a { display: grid; grid-template-columns: 6.5rem 1fr 15rem; column-gap: 24px; padding: 16px 0; }
+    .list a { display: grid; grid-template-columns: 6.5rem 1fr 17rem 4.5rem; align-items: baseline; column-gap: 24px; padding: 13px 0; }
     .list h3 { grid-area: 1 / 2; font-size: 1.3125rem; line-height: 1.25; }
-    .list p { grid-area: 2 / 2; margin-top: 3px; color: var(--soft); font-size: .9375rem; }
-    .year { grid-area: 1 / 1; padding-top: 3px; color: var(--soft); font-size: .9375rem; }
-    .by { grid-area: 1 / 3; padding-top: 3px; font-size: .9375rem; }
-    .len { grid-area: 2 / 3; margin-top: 3px; color: var(--soft); font-size: .9375rem; }
+    .year { grid-area: 1 / 1; color: var(--soft); font-size: .9375rem; }
+    .by { grid-area: 1 / 3; font-size: .9375rem; }
+    .len { grid-area: 1 / 4; text-align: right; color: var(--soft); font-size: .9375rem; }
     #none { padding: 48px 0; }
 
     footer { margin-top: 72px; padding-top: 28px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); color: var(--soft); font-size: .9375rem; }
@@ -71,11 +73,11 @@
       nav { margin: 0 -20px; padding: 0 20px; }
       nav a { padding: 12px 0; }
       input { width: 100%; }
-      #start, section { padding-top: 36px; }
+      section { padding-top: 36px; }
       .start { grid-template-columns: repeat(4, clamp(150px, 42vw, 220px)); gap: 14px; margin-inline: -20px; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
       .list a { display: flex; flex-wrap: wrap; column-gap: .4em; padding: 14px 0; }
-      .list h3, .list p { width: 100%; }
-      .list .year, .list .by, .list .len { padding: 0; margin: 2px 0 0; font-size: .875rem; color: var(--soft); }
+      .list h3 { width: 100%; }
+      .list .year, .list .by, .list .len { margin: 2px 0 0; font-size: .875rem; color: var(--soft); }
       .list .by::before, .list .len::before { content: "· "; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -85,447 +87,351 @@
   <header>
     <h1>Great Memos</h1>
     <p>The memos, letters and papers behind great companies, markets and governments, from 112 AD to today.</p>
+    <a class="all" href="/memos/great-memos-compilation.pdf" download>Download all 73 as one PDF <span>88 MB</span></a>
   </header>
 
   <div class="bar"><div>
-    <nav aria-label="Sections"><a href="#leadership">Leadership</a><a href="#technology">Technology</a><a href="#investing">Investing</a><a href="#venture">Venture memos</a><a href="#government">Government</a><a href="#papers">Founding papers</a></nav>
+    <nav aria-label="Sections"><a href="#communication">Communication</a><a href="#leadership">Leadership</a><a href="#technology">Technology</a><a href="#investing">Investing</a><a href="#venture">Venture</a><a href="#government">Government</a><a href="#papers">Papers</a></nav>
     <input type="search" id="q" placeholder="Search 73 memos" aria-label="Search memos" autocomplete="off" enterkeyhint="search">
   </div></div>
 
   <main>
-    <div id="start">
-      <h2>Start here</h2>
-      <p class="about">Four memos on how to communicate. Each takes about two minutes.</p>
+    <section id="communication">
+      <h2>Communication</h2>
       <ul class="start">
-        <li><a href="/memos/churchill-brevity.jpg"><img src="/assets/start/churchill-brevity.webp" alt="" width="520" height="650"><b>Brevity</b><span>Winston Churchill, 1 page</span></a></li>
-        <li><a href="/memos/ogilvy-principles.jpeg"><img src="/assets/start/ogilvy-principles.webp" alt="" width="520" height="650"><b>How to Write</b><span>David Ogilvy, 1 page</span></a></li>
-        <li><a href="/memos/completed-staff-work-thomas-watson-jr-ibm.pdf"><img src="/assets/start/completed-staff-work-thomas-watson-jr-ibm.webp" alt="" width="520" height="650"><b>Completed Staff Work</b><span>Thomas Watson Jr., 2 pages</span></a></li>
-        <li><a href="/memos/musk-tesla.png"><img src="/assets/start/musk-tesla.webp" alt="" width="520" height="650"><b>Communication Within Tesla</b><span>Elon Musk, 1 page</span></a></li>
+        <li data-about="Churchill asks his wartime government for shorter reports."><a href="/memos/churchill-brevity.jpg"><img src="/assets/start/churchill-brevity.webp" alt="" width="520" height="650"><b>Brevity</b><span>Winston Churchill, 1940</span></a></li>
+        <li data-about="Ten hints. “People who think well, write well.”"><a href="/memos/ogilvy-principles.jpeg"><img src="/assets/start/ogilvy-principles.webp" alt="" width="520" height="650"><b>How to Write</b><span>David Ogilvy, 1982</span></a></li>
+        <li data-about="Bring the boss a finished answer, not a problem. An Army memo that Watson passed around IBM."><a href="/memos/completed-staff-work-thomas-watson-jr-ibm.pdf"><img src="/assets/start/completed-staff-work-thomas-watson-jr-ibm.webp" alt="" width="520" height="650"><b>Completed Staff Work</b><span>Thomas Watson Jr., 1950s</span></a></li>
+        <li data-about="Anyone can talk to anyone. Skip the chain of command."><a href="/memos/musk-tesla.png"><img src="/assets/start/musk-tesla.webp" alt="" width="520" height="650"><b>Communication Within Tesla</b><span>Elon Musk, 2017</span></a></li>
       </ul>
-    </div>
+    </section>
 
     <p id="none" role="status" hidden>No memos match. Try a name, a company or a year.</p>
 
     <section id="leadership">
       <h2>Leadership</h2>
-      <p class="about">How to run a company, and how to say so.</p>
       <ul class="list">
-        <li><a href="/memos/churchill-brevity.jpg">
-          <h3>Brevity</h3>
-          <span class="year">1940</span> <span class="by">Winston Churchill</span> <span class="len">1 page</span>
-          <p>Churchill asks his wartime government for shorter reports.</p>
-        </a></li>
-        <li><a href="/memos/carp-nuclear.pdf">
+        <li data-about="DuPont&#x27;s president tells all employees what the company did in the atomic project, weeks after Hiroshima."><a href="/memos/carp-nuclear.pdf">
           <h3>DuPont and the Atomic Bomb</h3>
           <span class="year">1945</span> <span class="by">Walter S. Carpenter Jr.</span> <span class="len">4 pages</span>
-          <p>DuPont's president tells all employees what the company did in the atomic project, weeks after Hiroshima.</p>
         </a></li>
-        <li><a href="/memos/completed-staff-work-thomas-watson-jr-ibm.pdf">
-          <h3>Completed Staff Work</h3>
-          <span class="year">1950s</span> <span class="by">Thomas Watson Jr.</span> <span class="len">2 pages</span>
-          <p>Bring the boss a finished answer, not a problem. An Army memo that Watson passed around IBM.</p>
-        </a></li>
-        <li><a href="/memos/ogilvy-principles.jpeg">
-          <h3>How to Write</h3>
-          <span class="year">1982</span> <span class="by">David Ogilvy</span> <span class="len">1 page</span>
-          <p>Ten hints. “People who think well, write well.”</p>
-        </a></li>
-        <li><a href="/memos/jeff-disney.pdf">
+        <li data-about="The head of Disney&#x27;s studio argues for good stories and lower costs over blockbusters."><a href="/memos/jeff-disney.pdf">
           <h3>The Katzenberg Memo</h3>
           <span class="year">1991</span> <span class="by">Jeffrey Katzenberg</span> <span class="len">29 pages</span>
-          <p>The head of Disney's studio argues for good stories and lower costs over blockbusters.</p>
         </a></li>
-        <li><a href="/memos/mtv.pdf">
+        <li data-about="An MTV executive gives more than 200 blunt recommendations for a struggling network."><a href="/memos/mtv.pdf">
           <h3>How to Fix VH1</h3>
           <span class="year">Early 2000s</span> <span class="by">Brian Graden</span> <span class="len">66 pages</span>
-          <p>An MTV executive gives more than 200 blunt recommendations for a struggling network.</p>
         </a></li>
-        <li><a href="/memos/garlinghouse-peanut-butter.pdf">
+        <li data-about="A Yahoo executive warns that the company is spread too thin."><a href="/memos/garlinghouse-peanut-butter.pdf">
           <h3>The Peanut Butter Manifesto</h3>
           <span class="year">2006</span> <span class="by">Brad Garlinghouse</span> <span class="len">5 pages</span>
-          <p>A Yahoo executive warns that the company is spread too thin.</p>
         </a></li>
-        <li><a href="/memos/schultz-strategic.pdf">
+        <li data-about="Schultz lists the sensible decisions that together watered down Starbucks."><a href="/memos/schultz-strategic.pdf">
           <h3>The Commoditization of the Starbucks Experience</h3>
           <span class="year">2007</span> <span class="by">Howard Schultz</span> <span class="len">2 pages</span>
-          <p>Schultz lists the sensible decisions that together watered down Starbucks.</p>
         </a></li>
-        <li><a href="/memos/kilar-hulu.pdf">
+        <li data-about="Hulu&#x27;s CEO says what is wrong with television, while TV networks own his company."><a href="/memos/kilar-hulu.pdf">
           <h3>The Future of TV</h3>
           <span class="year">2011</span> <span class="by">Jason Kilar</span> <span class="len">5 pages</span>
-          <p>Hulu's CEO says what is wrong with television, while TV networks own his company.</p>
         </a></li>
-        <li><a href="/memos/smith-goldman.pdf">
+        <li data-about="A resignation, printed in The New York Times, about how the firm treats its clients."><a href="/memos/smith-goldman.pdf">
           <h3>Why I Am Leaving Goldman Sachs</h3>
           <span class="year">2012</span> <span class="by">Greg Smith</span> <span class="len">3 pages</span>
-          <p>A resignation, printed in The New York Times, about how the firm treats its clients.</p>
         </a></li>
-        <li><a href="/memos/slack-saddles.pdf">
+        <li data-about="Two weeks before Slack&#x27;s preview release: sell the change, not the software."><a href="/memos/slack-saddles.pdf">
           <h3>We Don't Sell Saddles Here</h3>
           <span class="year">2013</span> <span class="by">Stewart Butterfield</span> <span class="len">11 pages</span>
-          <p>Two weeks before Slack's preview release: sell the change, not the software.</p>
         </a></li>
-        <li><a href="/memos/hinkie-76rs.pdf">
+        <li data-about="A resignation letter that defends “The Process” and the long view."><a href="/memos/hinkie-76rs.pdf">
           <h3>To the Equity Partners of Philadelphia 76ers, L.P.</h3>
           <span class="year">2016</span> <span class="by">Sam Hinkie</span> <span class="len">13 pages</span>
-          <p>A resignation letter that defends “The Process” and the long view.</p>
         </a></li>
-        <li><a href="/memos/javier-showrunning.pdf">
+        <li data-about="A TV writer on how to lead creative people without making them miserable."><a href="/memos/javier-showrunning.pdf">
           <h3>The Eleven Laws of Showrunning</h3>
           <span class="year">2016</span> <span class="by">Javier Grillo-Marxuach</span> <span class="len">25 pages</span>
-          <p>A TV writer on how to lead creative people without making them miserable.</p>
-        </a></li>
-        <li><a href="/memos/musk-tesla.png">
-          <h3>Communication Within Tesla</h3>
-          <span class="year">2017</span> <span class="by">Elon Musk</span> <span class="len">1 page</span>
-          <p>Anyone can talk to anyone. Skip the chain of command.</p>
         </a></li>
       </ul>
     </section>
 
     <section id="technology">
       <h2>Technology</h2>
-      <p class="about">Inside Microsoft, Apple, Google and Facebook.</p>
       <ul class="list">
-        <li><a href="/memos/zerodef.pdf">
+        <li data-about="A Microsoft manager&#x27;s case for fixing bugs as you go, not at the end."><a href="/memos/zerodef.pdf">
           <h3>Zero-Defects Code</h3>
           <span class="year">1989</span> <span class="by">Chris Mason</span> <span class="len">10 pages</span>
-          <p>A Microsoft manager's case for fixing bugs as you go, not at the end.</p>
         </a></li>
-        <li><a href="/memos/jackson-word.pdf">
+        <li data-about="Microsoft takes apart its own late project."><a href="/memos/jackson-word.pdf">
           <h3>Word for Windows 1.0 Postmortem</h3>
           <span class="year">1989</span> <span class="by">Peter Jackson</span> <span class="len">47 pages</span>
-          <p>Microsoft takes apart its own late project.</p>
         </a></li>
-        <li><a href="/memos/nate-roadkill.pdf">
+        <li data-about="Which businesses the network will run over, written before most people had email."><a href="/memos/nate-roadkill.pdf">
           <h3>Road Kill on the Information Highway</h3>
           <span class="year">1993</span> <span class="by">Nathan Myhrvold</span> <span class="len">31 pages</span>
-          <p>Which businesses the network will run over, written before most people had email.</p>
         </a></li>
-        <li><a href="/memos/billgates-tidalwave.pdf">
+        <li data-about="Gates turns all of Microsoft toward the internet."><a href="/memos/billgates-tidalwave.pdf">
           <h3>The Internet Tidal Wave</h3>
           <span class="year">1995</span> <span class="by">Bill Gates</span> <span class="len">9 pages</span>
-          <p>Gates turns all of Microsoft toward the internet.</p>
         </a></li>
-        <li><a href="/memos/billgates-moviemaker.pdf">
+        <li data-about="Gates tries to download Movie Maker from his own website, and fails."><a href="/memos/billgates-moviemaker.pdf">
           <h3>Windows Usability Systematic Degradation Flame</h3>
           <span class="year">2003</span> <span class="by">Bill Gates</span> <span class="len">5 pages</span>
-          <p>Gates tries to download Movie Maker from his own website, and fails.</p>
         </a></li>
-        <li><a href="/memos/ozzie-internet.pdf">
+        <li data-about="Ten years after the Tidal Wave, Microsoft must change again."><a href="/memos/ozzie-internet.pdf">
           <h3>The Internet Services Disruption</h3>
           <span class="year">2005</span> <span class="by">Ray Ozzie</span> <span class="len">18 pages</span>
-          <p>Ten years after the Tidal Wave, Microsoft must change again.</p>
         </a></li>
-        <li><a href="/memos/jobs-ibooks.pdf">
+        <li data-about="Jobs negotiates e-book prices by email. From the court record."><a href="/memos/jobs-ibooks.pdf">
           <h3>iBooks and HarperCollins</h3>
           <span class="year">2010</span> <span class="by">Steve Jobs</span> <span class="len">12 pages</span>
-          <p>Jobs negotiates e-book prices by email. From the court record.</p>
         </a></li>
-        <li><a href="/memos/yegge.pdf">
+        <li data-about="A Google engineer compares Amazon and Google, and posts it in public by accident."><a href="/memos/yegge.pdf">
           <h3>Platform Rant</h3>
           <span class="year">2011</span> <span class="by">Steve Yegge</span> <span class="len">9 pages</span>
-          <p>A Google engineer compares Amazon and Google, and posts it in public by accident.</p>
         </a></li>
-        <li><a href="/memos/zuck-systrom.pdf">
+        <li data-about="Zuckerberg&#x27;s messages to Kevin Systrom while Facebook tries to buy Instagram."><a href="/memos/zuck-systrom.pdf">
           <h3>The Instagram Offer</h3>
           <span class="year">2012</span> <span class="by">Mark Zuckerberg</span> <span class="len">7 pages</span>
-          <p>Zuckerberg's messages to Kevin Systrom while Facebook tries to buy Instagram.</p>
         </a></li>
-        <li><a href="/memos/bosworth-ads.pdf">
+        <li data-about="How Facebook should decide the future of its ad exchange. Sent hours before a flight to Antarctica."><a href="/memos/bosworth-ads.pdf">
           <h3>FBX Discussion</h3>
           <span class="year">2012</span> <span class="by">Andrew Bosworth</span> <span class="len">2 pages</span>
-          <p>How Facebook should decide the future of its ad exchange. Sent hours before a flight to Antarctica.</p>
         </a></li>
-        <li><a href="/memos/zuck-messenger-ecosystem.pdf">
+        <li data-about="How a free messaging app becomes an ads business."><a href="/memos/zuck-messenger-ecosystem.pdf">
           <h3>Thoughts on the Messenger Business Ecosystem</h3>
           <span class="year">2014</span> <span class="by">Mark Zuckerberg</span> <span class="len">13 pages</span>
-          <p>How a free messaging app becomes an ads business.</p>
         </a></li>
-        <li><a href="/memos/zuck-unity.pdf">
+        <li data-about="The case for owning the platform under virtual reality."><a href="/memos/zuck-unity.pdf">
           <h3>Why Facebook Should Buy Unity</h3>
           <span class="year">2015</span> <span class="by">Mark Zuckerberg</span> <span class="len">6 pages</span>
-          <p>The case for owning the platform under virtual reality.</p>
         </a></li>
       </ul>
     </section>
 
     <section id="investing">
       <h2>Investing</h2>
-      <p class="about">Letters from people who put money behind their words.</p>
       <ul class="list">
-        <li><a href="/memos/buffett-partnership.pdf">
+        <li data-about="Buffett can&#x27;t find good investments, so he plans to close his partnership."><a href="/memos/buffett-partnership.pdf">
           <h3>To My Partners</h3>
           <span class="year">1969</span> <span class="by">Warren Buffett</span> <span class="len">4 pages</span>
-          <p>Buffett can't find good investments, so he plans to close his partnership.</p>
         </a></li>
-        <li><a href="/memos/buffett-sees.pdf">
+        <li data-about="Buffett visits a store and writes to the president about how the candy is displayed."><a href="/memos/buffett-sees.pdf">
           <h3>See's Candy Shops</h3>
           <span class="year">1972</span> <span class="by">Warren Buffett</span> <span class="len">5 pages</span>
-          <p>Buffett visits a store and writes to the president about how the candy is displayed.</p>
         </a></li>
-        <li><a href="/memos/buffett-pensions.pdf">
+        <li data-about="Buffett warns Katharine Graham of The Washington Post that pension promises are for keeps."><a href="/memos/buffett-pensions.pdf">
           <h3>Pensions</h3>
           <span class="year">1975</span> <span class="by">Warren Buffett</span> <span class="len">19 pages</span>
-          <p>Buffett warns Katharine Graham of The Washington Post that pension promises are for keeps.</p>
         </a></li>
-        <li><a href="/memos/buffett-geico.pdf">
+        <li data-about="Why Berkshire should take on extra risk to help GEICO survive."><a href="/memos/buffett-geico.pdf">
           <h3>GEICO</h3>
           <span class="year">1976</span> <span class="by">Warren Buffett</span> <span class="len">4 pages</span>
-          <p>Why Berkshire should take on extra risk to help GEICO survive.</p>
         </a></li>
-        <li><a href="/memos/buffett-superinvestors.pdf">
+        <li data-about="If markets are efficient, why did so many students of one teacher beat them?"><a href="/memos/buffett-superinvestors.pdf">
           <h3>The Superinvestors of Graham-and-Doddsville</h3>
           <span class="year">1984</span> <span class="by">Warren Buffett</span> <span class="len">13 pages</span>
-          <p>If markets are efficient, why did so many students of one teacher beat them?</p>
         </a></li>
-        <li><a href="/memos/munger-mutual.pdf">
+        <li data-about="Munger quits the savings and loan lobby in disgust."><a href="/memos/munger-mutual.pdf">
           <h3>Resignation from the U.S. League of Savings Institutions</h3>
           <span class="year">1989</span> <span class="by">Charlie Munger</span> <span class="len">2 pages</span>
-          <p>Munger quits the savings and loan lobby in disgust.</p>
         </a></li>
-        <li><a href="/memos/buffett-raikes-emails.pdf">
+        <li data-about="A Microsoft executive pitches Microsoft stock to Buffett by email."><a href="/memos/buffett-raikes-emails.pdf">
           <h3>Go Huskers!</h3>
           <span class="year">1997</span> <span class="by">Jeff Raikes and Warren Buffett</span> <span class="len">4 pages</span>
-          <p>A Microsoft executive pitches Microsoft stock to Buffett by email.</p>
         </a></li>
-        <li><a href="/memos/markopolos-madoff-fraud.pdf">
+        <li data-about="The Madoff warning that the SEC ignored for three years."><a href="/memos/markopolos-madoff-fraud.pdf">
           <h3>The World's Largest Hedge Fund Is a Fraud</h3>
           <span class="year">2005</span> <span class="by">Harry Markopolos</span> <span class="len">25 pages</span>
-          <p>The Madoff warning that the SEC ignored for three years.</p>
         </a></li>
-        <li><a href="/memos/munger-past.pdf">
+        <li data-about="Why Berkshire worked for 50 years, and whether it will last."><a href="/memos/munger-past.pdf">
           <h3>Vice Chairman's Thoughts: Past and Future</h3>
           <span class="year">2015</span> <span class="by">Charlie Munger</span> <span class="len">5 pages</span>
-          <p>Why Berkshire worked for 50 years, and whether it will last.</p>
         </a></li>
-        <li><a href="/memos/sosin-letter.pdf">
+        <li data-about="A concentrated investor explains his philosophy and his results."><a href="/memos/sosin-letter.pdf">
           <h3>CAS Investment Partners Letter</h3>
           <span class="year">2019</span> <span class="by">Clifford Sosin</span> <span class="len">8 pages</span>
-          <p>A concentrated investor explains his philosophy and his results.</p>
         </a></li>
       </ul>
     </section>
 
     <section id="venture">
-      <h2>Venture memos</h2>
-      <p class="about">What investors wrote before they knew how it would end.</p>
+      <h2>Venture</h2>
       <ul class="list">
-        <li><a href="/memos/roelof-youtube.pdf">
+        <li data-about="A $1 million seed, then a $4 million Series A."><a href="/memos/roelof-youtube.pdf">
           <h3>YouTube</h3>
           <span class="year">2005</span> <span class="by">Roelof Botha, Sequoia</span> <span class="len">9 pages</span>
-          <p>A $1 million seed, then a $4 million Series A.</p>
         </a></li>
-        <li><a href="/memos/bessemer-yelp.pdf">
+        <li data-about="“Web 2.0” yellow pages, one year old."><a href="/memos/bessemer-yelp.pdf">
           <h3>Yelp</h3>
           <span class="year">2005</span> <span class="by">Jeremy Levine, Bessemer</span> <span class="len">12 pages</span>
-          <p>“Web 2.0” yellow pages, one year old.</p>
         </a></li>
-        <li><a href="/memos/bessemer-lifelock.pdf">
+        <li data-about="Identity theft protection. Series A."><a href="/memos/bessemer-lifelock.pdf">
           <h3>LifeLock</h3>
           <span class="year">2006</span> <span class="by">David Cowan, James Cham, Brian Neider, Bessemer</span> <span class="len">16 pages</span>
-          <p>Identity theft protection. Series A.</p>
         </a></li>
-        <li><a href="/memos/besssemer-linkedin.pdf">
+        <li data-about="A business network with 8 million members."><a href="/memos/besssemer-linkedin.pdf">
           <h3>LinkedIn</h3>
           <span class="year">2006</span> <span class="by">Jeremy Levine, Bessemer</span> <span class="len">12 pages</span>
-          <p>A business network with 8 million members.</p>
         </a></li>
-        <li><a href="/memos/bessemer-wix.pdf">
+        <li data-about="A website builder from Tel Aviv. Seed."><a href="/memos/bessemer-wix.pdf">
           <h3>Wix</h3>
           <span class="year">2007</span> <span class="by">Adam Fisher, Bessemer</span> <span class="len">11 pages</span>
-          <p>A website builder from Tel Aviv. Seed.</p>
         </a></li>
-        <li><a href="/memos/bessemer-dropcam.pdf">
+        <li data-about="Home internet cameras. A $200,000 seed."><a href="/memos/bessemer-dropcam.pdf">
           <h3>Dropcam</h3>
           <span class="year">2009</span> <span class="by">David Cowan, James Cham, Ethan Kurzweil, Bessemer</span> <span class="len">7 pages</span>
-          <p>Home internet cameras. A $200,000 seed.</p>
         </a></li>
-        <li><a href="/memos/bessemer-twilio.pdf">
+        <li data-about="Phone calls as an API. A $125,000 seed."><a href="/memos/bessemer-twilio.pdf">
           <h3>Twilio</h3>
           <span class="year">2009</span> <span class="by">David Cowan, Ethan Kurzweil and others, Bessemer</span> <span class="len">7 pages</span>
-          <p>Phone calls as an API. A $125,000 seed.</p>
         </a></li>
-        <li><a href="/memos/bessemer-mindbody.pdf">
+        <li data-about="Scheduling software for studios and spas."><a href="/memos/bessemer-mindbody.pdf">
           <h3>Mindbody</h3>
           <span class="year">2010</span> <span class="by">Jeremy Levine, Sarah Tavel, Brian Feinstein, Bessemer</span> <span class="len">15 pages</span>
-          <p>Scheduling software for studios and spas.</p>
         </a></li>
-        <li><a href="/memos/bessemer-shopify.pdf">
+        <li data-about="Online stores for small businesses. Series A."><a href="/memos/bessemer-shopify.pdf">
           <h3>Shopify</h3>
           <span class="year">2010</span> <span class="by">Alex Ferrara, Trevor Oelschig, Bessemer</span> <span class="len">18 pages</span>
-          <p>Online stores for small businesses. Series A.</p>
         </a></li>
-        <li><a href="/memos/bessemer-mediassist.pdf">
+        <li data-about="Health claims in India. A $16 million buyout."><a href="/memos/bessemer-mediassist.pdf">
           <h3>Medi Assist</h3>
           <span class="year">2010</span> <span class="by">Vishal Gupta, Chitresh Modi, Bessemer</span> <span class="len">13 pages</span>
-          <p>Health claims in India. A $16 million buyout.</p>
         </a></li>
-        <li><a href="/memos/bessemer-fiverr.pdf">
+        <li data-about="A marketplace for five-dollar jobs."><a href="/memos/bessemer-fiverr.pdf">
           <h3>Fiverr</h3>
           <span class="year">2011</span> <span class="by">Adam Fisher, Jeremy Levine, Ophir Reshef, Bessemer</span> <span class="len">12 pages</span>
-          <p>A marketplace for five-dollar jobs.</p>
         </a></li>
-        <li><a href="/memos/bessemer-pinterest.pdf">
+        <li data-about="A very early look at Pinterest."><a href="/memos/bessemer-pinterest.pdf">
           <h3>Pinterest</h3>
           <span class="year">2011</span> <span class="by">Jeremy Levine, Sarah Tavel, Bessemer</span> <span class="len">12 pages</span>
-          <p>A very early look at Pinterest.</p>
         </a></li>
-        <li><a href="/memos/bessemer-sendgrid.pdf">
+        <li data-about="Email as a service. Series B."><a href="/memos/bessemer-sendgrid.pdf">
           <h3>SendGrid</h3>
           <span class="year">2011</span> <span class="by">Byron Deeter, Ethan Kurzweil and others, Bessemer</span> <span class="len">13 pages</span>
-          <p>Email as a service. Series B.</p>
         </a></li>
-        <li><a href="/memos/bessemer-twitch.pdf">
+        <li data-about="Justin.tv&#x27;s new name. Series B."><a href="/memos/bessemer-twitch.pdf">
           <h3>Twitch</h3>
           <span class="year">2012</span> <span class="by">David Cowan, Ethan Kurzweil and others, Bessemer</span> <span class="len">23 pages</span>
-          <p>Justin.tv's new name. Series B.</p>
         </a></li>
-        <li><a href="/memos/bessemer-auth0.pdf">
+        <li data-about="The “Twilio of identity.” Seed."><a href="/memos/bessemer-auth0.pdf">
           <h3>Auth0</h3>
           <span class="year">2014</span> <span class="by">David Cowan, Sunil Nagaraj, Peter Lee, Bessemer</span> <span class="len">15 pages</span>
-          <p>The “Twilio of identity.” Seed.</p>
         </a></li>
-        <li><a href="/memos/bessemer-pagerduty.pdf">
+        <li data-about="Alerts for engineers on call. Series B."><a href="/memos/bessemer-pagerduty.pdf">
           <h3>PagerDuty</h3>
           <span class="year">2014</span> <span class="by">Trevor Oelschig, Ethan Kurzweil, Bessemer</span> <span class="len">17 pages</span>
-          <p>Alerts for engineers on call. Series B.</p>
         </a></li>
-        <li><a href="/memos/bessemer-rocketlab.pdf">
+        <li data-about="Small rockets from New Zealand. Series B."><a href="/memos/bessemer-rocketlab.pdf">
           <h3>Rocket Lab</h3>
           <span class="year">2014</span> <span class="by">David Cowan, Sunil Nagaraj, Bessemer</span> <span class="len">13 pages</span>
-          <p>Small rockets from New Zealand. Series B.</p>
         </a></li>
-        <li><a href="/memos/bessemer-servicetitan.pdf">
+        <li data-about="Software for home services businesses. Series A."><a href="/memos/bessemer-servicetitan.pdf">
           <h3>ServiceTitan</h3>
           <span class="year">2015</span> <span class="by">Byron Deeter, Kristina Shen, Talia Goldberg, Bessemer</span> <span class="len">18 pages</span>
-          <p>Software for home services businesses. Series A.</p>
         </a></li>
-        <li><a href="/memos/bessemer-velo3d.pdf">
+        <li data-about="3D printing in metal. Series A."><a href="/memos/bessemer-velo3d.pdf">
           <h3>Velo3D</h3>
           <span class="year">2015</span> <span class="by">David Cowan, Sunil Nagaraj, Bessemer</span> <span class="len">14 pages</span>
-          <p>3D printing in metal. Series A.</p>
         </a></li>
-        <li><a href="/memos/bessemer-toast.pdf">
+        <li data-about="Restaurant point of sale. Series B."><a href="/memos/bessemer-toast.pdf">
           <h3>Toast</h3>
           <span class="year">2015</span> <span class="by">Kent Bennett, Eric Ahlgren, Bessemer</span> <span class="len">15 pages</span>
-          <p>Restaurant point of sale. Series B.</p>
         </a></li>
       </ul>
     </section>
 
     <section id="government">
       <h2>Government</h2>
-      <p class="about">Letters and speeches that moved a state.</p>
       <ul class="list">
-        <li><a href="/memos/pliny-trajan-christians.pdf">
+        <li data-about="A Roman governor asks the emperor what to do with Christians. The emperor answers."><a href="/memos/pliny-trajan-christians.pdf">
           <h3>Pliny and Trajan on the Christians</h3>
           <span class="year">112 AD</span> <span class="by">Pliny the Younger</span> <span class="len">2 pages</span>
-          <p>A Roman governor asks the emperor what to do with Christians. The emperor answers.</p>
         </a></li>
-        <li><a href="/memos/washington-states.pdf">
+        <li data-about="Washington leaves the army and tells the states what the new nation needs to survive."><a href="/memos/washington-states.pdf">
           <h3>Circular to the States</h3>
           <span class="year">1783</span> <span class="by">George Washington</span> <span class="len">6 pages</span>
-          <p>Washington leaves the army and tells the states what the new nation needs to survive.</p>
         </a></li>
-        <li><a href="/memos/bush-science-endless-frontier.pdf">
+        <li data-about="The case for public money for basic research. NSF&#x27;s 75th anniversary edition."><a href="/memos/bush-science-endless-frontier.pdf">
           <h3>Science, the Endless Frontier</h3>
           <span class="year">1945</span> <span class="by">Vannevar Bush</span> <span class="len">241 pages</span>
-          <p>The case for public money for basic research. NSF's 75th anniversary edition.</p>
         </a></li>
-        <li><a href="/memos/kennedy-rice-space-effort-1962.pdf">
+        <li data-about="Why go to the Moon within the decade."><a href="/memos/kennedy-rice-space-effort-1962.pdf">
           <h3>Address at Rice University</h3>
           <span class="year">1962</span> <span class="by">John F. Kennedy</span> <span class="len">4 pages</span>
-          <p>Why go to the Moon within the decade.</p>
         </a></li>
-        <li><a href="/memos/powell-memo.pdf">
+        <li data-about="A plan for business to organize in politics, written for the U.S. Chamber of Commerce."><a href="/memos/powell-memo.pdf">
           <h3>Attack on American Free Enterprise System</h3>
           <span class="year">1971</span> <span class="by">Lewis F. Powell Jr.</span> <span class="len">35 pages</span>
-          <p>A plan for business to organize in politics, written for the U.S. Chamber of Commerce.</p>
         </a></li>
-        <li><a href="/memos/shultz-reagan.pdf">
+        <li data-about="The Soviet leader and the U.S. secretary of state talk arms control in Moscow."><a href="/memos/shultz-reagan.pdf">
           <h3>Memorandum of Conversation</h3>
           <span class="year">1987</span> <span class="by">Mikhail Gorbachev and George Shultz</span> <span class="len">17 pages</span>
-          <p>The Soviet leader and the U.S. secretary of state talk arms control in Moscow.</p>
         </a></li>
       </ul>
     </section>
 
     <section id="papers">
-      <h2>Founding papers</h2>
-      <p class="about">Papers that started a field or an industry.</p>
+      <h2>Papers</h2>
       <ul class="list">
-        <li><a href="/memos/shannon-entropy.pdf">
+        <li data-about="The start of information theory."><a href="/memos/shannon-entropy.pdf">
           <h3>A Mathematical Theory of Communication</h3>
           <span class="year">1948</span> <span class="by">Claude Shannon</span> <span class="len">55 pages</span>
-          <p>The start of information theory.</p>
         </a></li>
-        <li><a href="/memos/black-scholes.pdf">
+        <li data-about="The formula behind the modern options market."><a href="/memos/black-scholes.pdf">
           <h3>The Pricing of Options and Corporate Liabilities</h3>
           <span class="year">1973</span> <span class="by">Fischer Black, Myron Scholes</span> <span class="len">19 pages</span>
-          <p>The formula behind the modern options market.</p>
         </a></li>
-        <li><a href="/memos/berners-lee-proposal.pdf">
+        <li data-about="The World Wide Web. His boss called it “vague but exciting.”"><a href="/memos/berners-lee-proposal.pdf">
           <h3>Information Management: A Proposal</h3>
           <span class="year">1989</span> <span class="by">Tim Berners-Lee</span> <span class="len">20 pages</span>
-          <p>The World Wide Web. His boss called it “vague but exciting.”</p>
         </a></li>
-        <li><a href="/memos/arthur-increasing-returns.pdf">
+        <li data-about="Why technology markets tip toward one winner."><a href="/memos/arthur-increasing-returns.pdf">
           <h3>Increasing Returns and the New World of Business</h3>
           <span class="year">1996</span> <span class="by">W. Brian Arthur</span> <span class="len">10 pages</span>
-          <p>Why technology markets tip toward one winner.</p>
         </a></li>
-        <li><a href="/memos/brin-page-google.pdf">
+        <li data-about="Google, when it was a student project."><a href="/memos/brin-page-google.pdf">
           <h3>The Anatomy of a Large-Scale Hypertextual Web Search Engine</h3>
           <span class="year">1998</span> <span class="by">Sergey Brin, Larry Page</span> <span class="len">11 pages</span>
-          <p>Google, when it was a student project.</p>
         </a></li>
-        <li><a href="/memos/nakamoto-bitcoin.pdf">
+        <li data-about="Digital cash with no bank in the middle."><a href="/memos/nakamoto-bitcoin.pdf">
           <h3>Bitcoin: A Peer-to-Peer Electronic Cash System</h3>
           <span class="year">2008</span> <span class="by">Satoshi Nakamoto</span> <span class="len">9 pages</span>
-          <p>Digital cash with no bank in the middle.</p>
         </a></li>
-        <li><a href="/memos/krizhevsky-alexnet.pdf">
+        <li data-about="AlexNet, the result that started the deep learning boom."><a href="/memos/krizhevsky-alexnet.pdf">
           <h3>ImageNet Classification with Deep Convolutional Neural Networks</h3>
           <span class="year">2012</span> <span class="by">Alex Krizhevsky, Ilya Sutskever, Geoffrey Hinton</span> <span class="len">9 pages</span>
-          <p>AlexNet, the result that started the deep learning boom.</p>
         </a></li>
-        <li><a href="/memos/ethereum-whitepaper.pdf">
+        <li data-about="A blockchain that runs programs."><a href="/memos/ethereum-whitepaper.pdf">
           <h3>Ethereum Whitepaper</h3>
           <span class="year">2014</span> <span class="by">Vitalik Buterin</span> <span class="len">36 pages</span>
-          <p>A blockchain that runs programs.</p>
         </a></li>
-        <li><a href="/memos/vaswani-attention.pdf">
+        <li data-about="The Transformer, the design behind today&#x27;s AI models."><a href="/memos/vaswani-attention.pdf">
           <h3>Attention Is All You Need</h3>
           <span class="year">2017</span> <span class="by">Ashish Vaswani and others</span> <span class="len">15 pages</span>
-          <p>The Transformer, the design behind today's AI models.</p>
         </a></li>
-        <li><a href="/memos/sutton-bitter-lesson.pdf">
+        <li data-about="In AI, more computing power beats human cleverness."><a href="/memos/sutton-bitter-lesson.pdf">
           <h3>The Bitter Lesson</h3>
           <span class="year">2019</span> <span class="by">Rich Sutton</span> <span class="len">2 pages</span>
-          <p>In AI, more computing power beats human cleverness.</p>
         </a></li>
-        <li><a href="/memos/aschenbrenner-situational-awareness.pdf">
+        <li data-about="A forecast of the race to superintelligence."><a href="/memos/aschenbrenner-situational-awareness.pdf">
           <h3>Situational Awareness: The Decade Ahead</h3>
           <span class="year">2024</span> <span class="by">Leopold Aschenbrenner</span> <span class="len">165 pages</span>
-          <p>A forecast of the race to superintelligence.</p>
         </a></li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p><a href="/memos/great-memos-compilation.pdf" download>Download everything as one PDF</a> (88 MB)</p>
     <p>Know a great memo? <a href="https://github.com/Third-South-Capital/greatmemos#how-to-contribute">Add it on GitHub</a>.</p>
     <p>Made by <a href="https://thirdsouth.capital/">Third South Capital</a>.</p>
   </footer>
 
   <script>
-    const q = document.getElementById('q'), start = document.getElementById('start'), none = document.getElementById('none');
+    const q = document.getElementById('q'), none = document.getElementById('none');
     const plain = s => s.toLowerCase().replace(/[‘’']/g, '');
     const sections = [...document.querySelectorAll('section')].map(el => {
       const name = el.querySelector('h2').textContent;
-      return { el, rows: [...el.querySelectorAll('.list li')].map(li => ({ li, text: plain(name + ' ' + li.textContent) })) };
+      return { el, rows: [...el.querySelectorAll('li')].map(li => ({ li, text: plain(name + ' ' + li.textContent + ' ' + li.dataset.about) })) };
     });
     function search() {
       const words = plain(q.value).split(/\s+/).filter(Boolean);
@@ -539,7 +445,6 @@
         s.el.hidden = !n;
         total += n;
       }
-      start.hidden = words.length > 0;
       none.hidden = total > 0;
     }
     q.addEventListener('input', () => {
