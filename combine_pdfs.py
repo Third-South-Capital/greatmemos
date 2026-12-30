@@ -40,6 +40,7 @@ def main():
         "washington-states.pdf",
         "bush-science-endless-frontier.pdf",
         "carp-nuclear.pdf",
+        "kennedy-rice-space-effort-1962.pdf",
         "powell-memo.pdf",
         "shultz-reagan.pdf",
         # Strategic Memos & Leadership
